@@ -2,8 +2,13 @@
 
 int main() {
     int score;
-    printf("請輸入分數：");
-    scanf("%d", &score);
+    do {
+        printf("請輸入分數：");
+        scanf("%d", &score);
+        if (score < 0 || score > 100) {
+            printf("分數必須介於 0 到 100，請重新輸入：\n");
+        }
+    } while (score < 0 || score > 100);
 
     if (score >= 90) {
         printf("你的等第是 A\n");
